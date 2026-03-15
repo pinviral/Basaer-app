@@ -52,14 +52,24 @@ export default function ShareButton({ item, type }: ShareButtonProps) {
           const blob = await (await fetch(generatedImage)).blob();
           const file = new File([blob], `basair-${type}-${item.id}.png`, { type: 'image/png' });
   
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
                await navigator.share({
                   title: 'بصائر',
                   text: type === 'quote' ? (item as Quote).text : (item as Dream).title,
                   files: [file],
               });
           } else {
-               toast({ title: "المشاركة غير مدعومة", description: "متصفحك لا يدعم مشاركة الملفات.", variant: "destructive" });
+               // Fallback to download
+                const link = document.createElement('a');
+                link.download = `basair-${type}-${item.id}.png`;
+                link.href = generatedImage;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                toast({
+                  title: "المشاركة غير مدعومة",
+                  description: "تم تحميل الصورة بدلاً من ذلك. يمكنك الآن مشاركتها يدوياً.",
+                });
           }
       } catch (err) {
          if (err instanceof Error && (err.name === 'AbortError' || err.name === 'NotAllowedError')) {
@@ -123,7 +133,7 @@ export default function ShareButton({ item, type }: ShareButtonProps) {
                   <img src={generatedImage} alt="Preview" className="max-w-full max-h-64 object-contain" />
               </div>
               <div className="flex justify-center gap-2">
-                   {navigator.share && <Button onClick={handleShareImage} className="w-full"><Share2 className="ml-2 h-4 w-4" /> مشاركة</Button>}
+                   <Button onClick={handleShareImage} className="w-full"><Share2 className="ml-2 h-4 w-4" /> مشاركة</Button>
               </div>
           </div>
       )}
