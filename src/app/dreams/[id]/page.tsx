@@ -10,7 +10,7 @@ import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
 import { Badge } from '@/components/ui/badge';
 import { useState, useEffect } from 'react';
-import ShareImageDialog from '@/components/ShareImageDialog';
+import DownloadImageButton from '@/components/DownloadImageButton';
 
 type DreamDetailPageProps = {
   params: {
@@ -37,8 +37,6 @@ export default function DreamDetailPage({ params }: DreamDetailPageProps) {
     notFound();
   }
   
-  const shareText = `تفسير حلم "${dream.title}": ${dream.interpretation.substring(0, 150)}...`;
-
   return (
     <div className="p-4 space-y-8 bg-background min-h-screen">
       <header className="relative flex items-center justify-center">
@@ -65,8 +63,8 @@ export default function DreamDetailPage({ params }: DreamDetailPageProps) {
         
         <div className="flex justify-center items-center gap-2 border-t pt-4">
             <FavoriteButton item={dream} type="dream" />
-            <ShareButton title={`تفسير حلم ${dream.title}`} text={shareText} />
-            <ShareImageDialog item={dream} type="dream" />
+            <ShareButton item={dream} type="dream" />
+            <DownloadImageButton item={dream} type="dream" />
         </div>
       </div>
       

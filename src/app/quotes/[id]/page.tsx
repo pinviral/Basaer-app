@@ -9,7 +9,7 @@ import FavoriteButton from '@/components/FavoriteButton';
 import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
 import { useState, useEffect } from 'react';
-import ShareImageDialog from '@/components/ShareImageDialog';
+import DownloadImageButton from '@/components/DownloadImageButton';
 
 type QuoteDetailPageProps = {
   params: {
@@ -35,8 +35,6 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
     notFound();
   }
   
-  const shareText = `"${quote.text}"\n${quote.englishText ? quote.englishText + '\n' : ''}- ${quote.author}`;
-
   return (
     <div className="p-4 space-y-8 bg-background min-h-screen">
       <header className="relative flex items-center justify-center">
@@ -60,8 +58,8 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
             <span className="text-sm text-muted-foreground">{quote.category}</span>
             <div className='flex items-center gap-0'>
                 <FavoriteButton item={quote} type="quote" />
-                <ShareButton title={quote.author} text={shareText} />
-                <ShareImageDialog item={quote} type="quote" />
+                <ShareButton item={quote} type="quote" />
+                <DownloadImageButton item={quote} type="quote" />
             </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { type Quote, type Dream } from "@/lib/data";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
-import ShareImageDialog from "./ShareImageDialog";
+import DownloadImageButton from "./DownloadImageButton";
 
 type ContentCardProps = {
   item: Quote | Dream;
@@ -16,9 +16,6 @@ export default function ContentCard({ item, type }: ContentCardProps) {
   const dream = !isQuote ? (item as Dream) : null;
 
   const title = isQuote ? quote?.author : dream?.title;
-  const shareText = isQuote 
-    ? `"${quote?.text}"\n${quote?.englishText ? quote.englishText + '\n' : ''}- ${quote?.author}`
-    : `تفسير حلم "${dream?.title}": ${dream?.interpretation.substring(0, 100)}...`;
   
   const linkHref = `/${type}s/${item.id}`;
 
@@ -42,8 +39,8 @@ export default function ContentCard({ item, type }: ContentCardProps) {
                         <p className="text-sm text-accent font-sans">— {quote.author}</p>
                         <div className="flex items-center gap-0 z-10">
                             <FavoriteButton item={item} type={type} />
-                            <ShareButton title={title || ''} text={shareText} />
-                            <ShareImageDialog item={item} type={type} />
+                            <ShareButton item={item} type={type} />
+                            <DownloadImageButton item={item} type={type} />
                         </div>
                     </div>
                 </>
@@ -57,8 +54,8 @@ export default function ContentCard({ item, type }: ContentCardProps) {
                         <p className="text-sm text-accent">{dream.source}</p>
                          <div className="flex items-center gap-0 z-10">
                             <FavoriteButton item={item} type={type} />
-                            <ShareButton title={title || ''} text={shareText} />
-                            <ShareImageDialog item={item} type={type} />
+                            <ShareButton item={item} type={type} />
+                            <DownloadImageButton item={item} type={type} />
                         </div>
                     </div>
                 </>
