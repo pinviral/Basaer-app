@@ -60,8 +60,11 @@ export const generateImageForShare = async (item: Quote | Dream, type: 'quote' |
     }
 
     // Background
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#FAF7F2';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Card
+    const cardPadding = 40;
     
     // Shadow
     ctx.shadowColor = 'rgba(0, 0, 0, 0.05)';
@@ -69,8 +72,6 @@ export const generateImageForShare = async (item: Quote | Dream, type: 'quote' |
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 10;
     
-    // Card
-    const cardPadding = 40;
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(cardPadding, cardPadding, canvas.width - (cardPadding * 2), canvas.height - (cardPadding * 2));
     
@@ -122,6 +123,24 @@ export const generateImageForShare = async (item: Quote | Dream, type: 'quote' |
     ctx.fillStyle = '#B45309';
     ctx.font = `${authorFontSize}px Amiri, serif`;
     ctx.fillText(authorText, canvas.width / 2, canvas.height - 100);
+
+    // Add Watermark
+    const watermarkHeight = 60;
+    const watermarkY = canvas.height - watermarkHeight - 20; 
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+    ctx.fillRect(0, watermarkY, canvas.width, watermarkHeight);
+    
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `bold ${Math.floor(canvas.width / 30)}px 'Amiri', serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    
+    ctx.fillText('بصائر', canvas.width / 2, watermarkY + watermarkHeight / 2 - 10);
+    
+    ctx.font = `${Math.floor(canvas.width / 40)}px -apple-system, sans-serif`;
+    ctx.fillStyle = '#F5EFE0';
+    ctx.fillText('basaer.app', canvas.width / 2, watermarkY + watermarkHeight / 2 + 15);
 
     return canvas.toDataURL('image/png');
 };
