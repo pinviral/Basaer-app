@@ -16,7 +16,7 @@ export default function AdBanner() {
     }, []);
 
     return (
-        <div className="w-full text-center" key={Math.random()}>
+        <div className="w-full text-center">
             <Script
                 async
                 src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx"
