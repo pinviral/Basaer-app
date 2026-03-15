@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { type Quote, type Dream } from "@/lib/data";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
+import ShareImageDialog from "./ShareImageDialog";
 
 type ContentCardProps = {
   item: Quote | Dream;
@@ -42,6 +43,7 @@ export default function ContentCard({ item, type }: ContentCardProps) {
                         <div className="flex items-center gap-0 z-10">
                             <FavoriteButton item={item} type={type} />
                             <ShareButton title={title || ''} text={shareText} />
+                            <ShareImageDialog item={item} type={type} />
                         </div>
                     </div>
                 </>
@@ -56,6 +58,7 @@ export default function ContentCard({ item, type }: ContentCardProps) {
                          <div className="flex items-center gap-0 z-10">
                             <FavoriteButton item={item} type={type} />
                             <ShareButton title={title || ''} text={shareText} />
+                            <ShareImageDialog item={item} type={type} />
                         </div>
                     </div>
                 </>

@@ -10,6 +10,7 @@ import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
 import { Badge } from '@/components/ui/badge';
 import { useState, useEffect } from 'react';
+import ShareImageDialog from '@/components/ShareImageDialog';
 
 type DreamDetailPageProps = {
   params: {
@@ -65,6 +66,7 @@ export default function DreamDetailPage({ params }: DreamDetailPageProps) {
         <div className="flex justify-center items-center gap-2 border-t pt-4">
             <FavoriteButton item={dream} type="dream" />
             <ShareButton title={`تفسير حلم ${dream.title}`} text={shareText} />
+            <ShareImageDialog item={dream} type="dream" />
         </div>
       </div>
       

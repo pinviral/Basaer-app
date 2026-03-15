@@ -9,6 +9,7 @@ import FavoriteButton from '@/components/FavoriteButton';
 import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
 import { useState, useEffect } from 'react';
+import ShareImageDialog from '@/components/ShareImageDialog';
 
 type QuoteDetailPageProps = {
   params: {
@@ -57,9 +58,10 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
         )}
         <div className="flex justify-center items-center gap-4 border-t pt-4">
             <span className="text-sm text-muted-foreground">{quote.category}</span>
-            <div className='flex items-center gap-2'>
+            <div className='flex items-center gap-0'>
                 <FavoriteButton item={quote} type="quote" />
                 <ShareButton title={quote.author} text={shareText} />
+                <ShareImageDialog item={quote} type="quote" />
             </div>
         </div>
       </div>
