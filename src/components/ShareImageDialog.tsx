@@ -178,7 +178,10 @@ export default function ShareImageDialog({ item, type }: ShareImageDialogProps) 
              toast({ title: "المشاركة غير مدعومة", description: "متصفحك لا يدعم مشاركة الملفات. حاول تحميل الصورة.", variant: "destructive" });
         }
     } catch (err) {
-       if (err instanceof Error && err.name !== 'AbortError') {
+       if (err instanceof Error && (err.name === 'AbortError' || err.name === 'NotAllowedError')) {
+          // This is not an application error. The user cancelled or denied permission.
+          console.log(`Share action was not completed: ${err.name}`);
+       } else {
           console.error("Share failed:", err);
           toast({ title: "فشلت المشاركة", description: "حدث خطأ أثناء محاولة المشاركة.", variant: "destructive" });
        }
