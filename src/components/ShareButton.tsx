@@ -22,8 +22,15 @@ export default function ShareButton({ title, text }: ShareButtonProps) {
         toast({ title: "تم نسخ النص بنجاح!" });
       }
     } catch (err) {
-      console.error("Share failed:", err);
-      toast({ title: "فشلت المشاركة", description: "حدث خطأ أثناء محاولة المشاركة.", variant: "destructive" });
+      if (err instanceof Error && (err.name === 'AbortError' || err.name === 'NotAllowedError')) {
+        // This is not an application error. The user cancelled or denied permission.
+        // We log it to the console for debugging but don't show an error toast or use console.error
+        console.log(`Share action was not completed: ${err.name}`);
+      } else {
+        // For any other error, log it as an error and inform the user.
+        console.error("Share failed:", err);
+        toast({ title: "فشلت المشاركة", description: "حدث خطأ أثناء محاولة المشاركة.", variant: "destructive" });
+      }
     }
   };
 
