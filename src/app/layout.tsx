@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1B4D3E',
+  themeColor: '#FAF7F2',
 }
 
 export default function RootLayout({
@@ -25,11 +25,11 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
         <ClientProviders>
-          <div className="relative flex min-h-screen w-full flex-col bg-secondary">
+          <div className="relative flex min-h-screen w-full flex-col bg-background">
             <main className="flex-1 pb-28">
               {children}
             </main>

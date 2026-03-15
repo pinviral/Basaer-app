@@ -45,10 +45,10 @@ export default function DreamDetailPage({ params }: DreamDetailPageProps) {
         <h1 className="text-2xl font-bold font-headline text-primary truncate px-12">{dream.title}</h1>
       </header>
 
-      <div className="p-6 bg-card rounded-lg shadow-md space-y-6">
+      <div className="p-6 bg-card rounded-lg shadow-lg dark:shadow-none border space-y-6">
         <div className="space-y-4">
-            <p className="text-lg leading-relaxed">{dream.interpretation}</p>
-            <p className="text-sm text-muted-foreground">المصدر: {dream.source}</p>
+            <p className="text-xl leading-loose">{dream.interpretation}</p>
+            <p className="text-sm text-accent">المصدر: {dream.source}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t pt-4">

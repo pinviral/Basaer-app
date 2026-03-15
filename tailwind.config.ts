@@ -10,8 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Tajawal', '-apple-system', 'BlinkMacSystemFont', 'SF Arabic', 'sans-serif'],
-        headline: ['Cairo', '-apple-system', 'BlinkMacSystemFont', 'SF Arabic', 'sans-serif'],
+        body: ['Amiri', 'serif'],
+        headline: ['Amiri', 'serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -68,8 +69,8 @@ export default {
       },
       borderRadius: {
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 4px)',
-        sm: 'calc(var(--radius) - 8px)',
+        md: 'calc(var(--radius) - 8px)',
+        sm: 'calc(var(--radius) - 12px)',
       },
       keyframes: {
         'accordion-down': {

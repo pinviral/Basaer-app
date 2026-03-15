@@ -3,6 +3,7 @@ export interface Quote {
   text: string;
   author: string;
   category: string;
+  englishText?: string;
 }
 
 export interface Dream {
@@ -14,37 +15,39 @@ export interface Dream {
 }
 
 export const quotes: Quote[] = [
-    { id: 1, text: "من جد وجد، ومن زرع حصد.", author: "مثل عربي", category: "أمثال" },
-    { id: 2, text: "الوقت كالسيف إن لم تقطعه قطعك.", author: "قول مأثور", category: "حكم" },
-    { id: 3, text: "العقل السليم في الجسم السليم.", author: "مثل عربي", category: "أمثال" },
-    { id: 4, text: "اطلبوا العلم من المهد إلى اللحد.", author: "قول مأثور", category: "حكم" },
-    { id: 5, text: "الصبر مفتاح الفرج.", author: "مثل عربي", category: "أمثال" },
-    { id: 6, text: "إن مع العسر يسرا.", author: "القرآن الكريم", category: "آيات" },
-    { id: 7, text: "خير الكلام ما قل ودل.", author: "مثل عربي", category: "أمثال" },
-    { id: 8, text: "لا تؤجل عمل اليوم إلى الغد.", author: "قول مأثور", category: "حكم" },
-    { id: 9, text: "الجار قبل الدار.", author: "مثل عربي", category: "أمثال" },
-    { id: 10, text: "اليد العليا خير من اليد السفلى.", author: "حديث نبوي", category: "أحاديث" },
-    { id: 11, text: "الندم على السكوت خير من الندم على الكلام.", author: "قول مأثور", category: "حكم" },
-    { id: 12, text: "ما كل ما يتمنى المرء يدركه، تجري الرياح بما لا تشتهي السفن.", author: "المتنبي", category: "شعر" },
-    { id: 13, text: "الوقاية خير من العلاج.", author: "مثل عربي", category: "أمثال" },
-    { id: 14, text: "رأس الحكمة مخافة الله.", author: "قول مأثور", category: "حكم" },
-    { id: 15, text: "من سار على الدرب وصل.", author: "مثل عربي", category: "أمثال" },
-    { id: 16, text: "العلم نور والجهل ظلام.", author: "قول مأثور", category: "حكم" },
-    { id: 17, text: "اتق شر الحليم إذا غضب.", author: "مثل عربي", category: "أمثال" },
-    { id: 18, text: "إذا تم العقل نقص الكلام.", author: "علي بن أبي طالب", category: "حكم" },
-    { id: 19, text: "لكل داء دواء يستطب به، إلا الحماقة أعيت من يداويها.", author: "شعر عربي", category: "شعر" },
-    { id: 20, text: "التجربة أفضل معلم.", author: "مثل عربي", category: "أمثال" },
-    { id: 21, text: "من راقب الناس مات هماً.", author: "قول مأثور", category: "حكم" },
-    { id: 22, text: "الطيور على أشكالها تقع.", author: "مثل عربي", category: "أمثال" },
-    { id: 23, text: "الصديق وقت الضيق.", author: "مثل عربي", category: "أمثال" },
-    { id: 24, text: "الأقربون أولى بالمعروف.", author: "قول مأثور", category: "حكم" },
-    { id: 25, text: "جزاء سنمار.", author: "مثل عربي", category: "أمثال" },
-    { id: 26, text: "الحاجة أم الاختراع.", author: "قول مأثور", category: "حكم" },
-    { id: 27, text: "لكل مقام مقال.", author: "مثل عربي", category: "أمثال" },
-    { id: 28, text: "دوام الحال من المحال.", author: "قول مأثور", category: "حكم" },
-    { id: 29, text: "عصفور في اليد خير من عشرة على الشجرة.", author: "مثل عربي", category: "أمثال" },
-    { id: 30, text: "الكلمة الطيبة صدقة.", author: "حديث نبوي", category: "أحاديث" },
-    { id: 31, text: "القناعة كنز لا يفنى.", author: "علي بن أبي طالب", category: "حكم" },
+    { id: 1, text: "من جد وجد، ومن زرع حصد.", author: "مثل عربي", category: "أمثال", englishText: "He who strives, finds. And he who plants, reaps." },
+    { id: 2, text: "الوقت كالسيف إن لم تقطعه قطعك.", author: "قول مأثور", category: "حكم", englishText: "Time is like a sword; if you don't cut it, it cuts you." },
+    { id: 3, text: "العقل السليم في الجسم السليم.", author: "مثل عربي", category: "أمثال", englishText: "A sound mind in a sound body." },
+    { id: 4, text: "اطلبوا العلم من المهد إلى اللحد.", author: "قول مأثور", category: "حكم", englishText: "Seek knowledge from the cradle to the grave." },
+    { id: 5, text: "الصبر مفتاح الفرج.", author: "مثل عربي", category: "أمثال", englishText: "Patience is the key to relief." },
+    { id: 6, text: "إن مع العسر يسرا.", author: "القرآن الكريم", category: "آيات", englishText: "Verily, with hardship comes ease." },
+    { id: 7, text: "خير الكلام ما قل ودل.", author: "مثل عربي", category: "أمثال", englishText: "The best speech is that which is brief and to the point." },
+    { id: 8, text: "لا تؤجل عمل اليوم إلى الغد.", author: "قول مأثور", category: "حكم", englishText: "Don't postpone today's work for tomorrow." },
+    { id: 9, text: "الجار قبل الدار.", author: "مثل عربي", category: "أمثال", englishText: "The neighbor before the house." },
+    { id: 10, text: "اليد العليا خير من اليد السفلى.", author: "حديث نبوي", category: "أحاديث", englishText: "The upper hand is better than the lower hand." },
+    { id: 11, text: "الندم على السكوت خير من الندم على الكلام.", author: "قول مأثور", category: "حكم", englishText: "Regretting silence is better than regretting speech." },
+    { id: 12, text: "ما كل ما يتمنى المرء يدركه، تجري الرياح بما لا تشتهي السفن.", author: "المتنبي", category: "شعر", englishText: "Not all that a man wishes for he attains, winds blow contrary to what ships desire." },
+    { id: 13, text: "الوقاية خير من العلاج.", author: "مثل عربي", category: "أمثال", englishText: "Prevention is better than cure." },
+    { id: 14, text: "رأس الحكمة مخافة الله.", author: "قول مأثور", category: "حكم", englishText: "The head of wisdom is the fear of God." },
+    { id: 15, text: "من سار على الدرب وصل.", author: "مثل عربي", category: "أمثال", englishText: "He who follows the path, arrives." },
+    { id: 16, text: "العلم نور والجهل ظلام.", author: "قول مأثور", category: "حكم", englishText: "Knowledge is light and ignorance is darkness." },
+    { id: 17, text: "اتق شر الحليم إذا غضب.", author: "مثل عربي", category: "أمثال", englishText: "Beware the wrath of the patient man." },
+    { id: 18, text: "إذا تم العقل نقص الكلام.", author: "علي بن أبي طالب", category: "حكم", englishText: "When the mind is complete, speech is diminished." },
+    { id: 19, text: "لكل داء دواء يستطب به، إلا الحماقة أعيت من يداويها.", author: "شعر عربي", category: "شعر", englishText: "Every disease has a cure, except for foolishness which exhausts the one who tries to cure it." },
+    { id: 20, text: "التجربة أفضل معلم.", author: "مثل عربي", category: "أمثال", englishText: "Experience is the best teacher." },
+    { id: 21, text: "من راقب الناس مات هماً.", author: "قول مأثور", category: "حكم", englishText: "He who watches people dies of worry." },
+    { id: 22, text: "الطيور على أشكالها تقع.", author: "مثل عربي", category: "أمثال", englishText: "Birds of a feather flock together." },
+    { id: 23, text: "الصديق وقت الضيق.", author: "مثل عربي", category: "أمثال", englishText: "A friend in need is a friend indeed." },
+    { id: 24, text: "الأقربون أولى بالمعروف.", author: "قول مأثور", category: "حكم", englishText: "Charity begins at home." },
+    { id: 25, text: "جزاء سنمار.", author: "مثل عربي", category: "أمثال", englishText: "The reward of Sinmar." },
+    { id: 26, text: "الحاجة أم الاختراع.", author: "قول مأثور", category: "حكم", englishText: "Necessity is the mother of invention." },
+    { id: 27, text: "لكل مقام مقال.", author: "مثل عربي", category: "أمثال", englishText: "There is a right time and place for everything." },
+    { id: 28, text: "دوام الحال من المحال.", author: "قول مأثور", category: "حكم", englishText: "The only constant is change." },
+    { id: 29, text: "عصفور في اليد خير من عشرة على الشجرة.", author: "مثل عربي", category: "أمثال", englishText: "A bird in the hand is worth two in the bush." },
+    { id: 30, text: "الكلمة الطيبة صدقة.", author: "حديث نبوي", category: "أحاديث", englishText: "A good word is a form of charity." },
+    { id: 31, text: "القناعة كنز لا يفنى.", author: "علي بن أبي طالب", category: "حكم", englishText: "Contentment is a treasure that never perishes." },
+    { id: 32, text: "وَقْتُكَ مَحْدُودٌ، فَلَا تُضِعْهُ فِي عَيْشِ حَيَاةِ شَخْصٍ آخَرَ", author: "ستيف جوبز", category: "حكم", englishText: "Your time is limited, so don't waste it living someone else's life." },
+    { id: 33, text: "قد تكون الخطوة التي تخاف أن تخطوها هي أنجح خطوات حياتك.. ثق بنفسك.. وابدأ.", author: "مجهول", category: "تحفيز", englishText: "The step you are afraid to take may be the most successful step in your life.. Believe in yourself and never stop." }
 ];
 
 export const dreams: Dream[] = [

@@ -4,58 +4,59 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%; /* --bg-light: #FFFFFF */
-    --foreground: 240 2% 11%; /* --text-dark: #1C1C1E */
+    --background: 40 43% 97%; /* #FAF7F2 */
+    --foreground: 215 30% 14%; /* #111827 */
     --card: 0 0% 100%;
-    --card-foreground: 240 2% 11%;
+    --card-foreground: 215 30% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 2% 11%;
-    --primary: 158 49% 20%; /* --primary: #1B4D3E */
-    --primary-foreground: 40 50% 95%;
-    --secondary: 40 50% 95%; /* --secondary: #F5EFE0 */
-    --secondary-foreground: 158 49% 20%;
-    --muted: 240 8% 96%; /* --bg-secondary: #F2F2F7 */
-    --muted-foreground: 240 1% 57%; /* --text-gray: #8E8E93 */
-    --accent: 43 51% 54%; /* --accent: #C4A052 */
+    --popover-foreground: 215 30% 14%;
+    --primary: 26 90% 37%; /* #B45309 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 50% 95%; /* #F5EFE0 */
+    --secondary-foreground: 26 90% 37%;
+    --muted: 240 8% 96%;
+    --muted-foreground: 215 8% 52%; /* #6B7280 */
+    --accent: 26 90% 37%; /* #B45309 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 240 8% 96%;
-    --ring: 158 49% 20%;
-    --radius: 1rem; /* 16px */
+    --border: 0 0% 94%; /* #F0F0F0 */
+    --input: 0 0% 94%;
+    --ring: 26 90% 37%;
+    --radius: 24px;
   }
  
   .dark {
-    --background: 240 2% 11%; /* dark --bg-light: #1C1C1E */
-    --foreground: 0 0% 100%; /* dark --text-dark: #FFFFFF */
-    --card: 240 2% 17%; /* dark --bg-secondary: #2C2C2E */
+    --background: 240 2% 11%;
+    --foreground: 0 0% 100%;
+    --card: 240 2% 17%;
     --card-foreground: 0 0% 100%;
     --popover: 240 2% 11%;
     --popover-foreground: 0 0% 100%;
-    --primary: 158 49% 20%;
-    --primary-foreground: 40 50% 95%;
-    --secondary: 240 2% 22%; /* dark --secondary: #3A3A3C */
+    --primary: 26 80% 57%; /* Lighter accent/primary for dark mode */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 2% 22%;
     --secondary-foreground: 0 0% 100%;
     --muted: 240 2% 17%;
-    --muted-foreground: 240 1% 57%;
-    --accent: 43 51% 54%;
-    --accent-foreground: 240 2% 11%;
+    --muted-foreground: 215 8% 65%;
+    --accent: 26 80% 57%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 2% 22%;
     --input: 240 2% 17%;
-    --ring: 43 51% 54%;
+    --ring: 26 80% 57%;
+    --radius: 24px;
   }
 
   .font-size-small {
-    font-size: 15px;
+    font-size: 18px;
   }
   .font-size-medium {
-    font-size: 17px;
+    font-size: 20px;
   }
   .font-size-large {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
 

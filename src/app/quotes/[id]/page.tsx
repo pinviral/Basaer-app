@@ -31,7 +31,7 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
     .sort(() => 0.5 - Math.random())
     .slice(0, 3);
 
-  const shareText = `"${quote.text}" - ${quote.author}`;
+  const shareText = `"${quote.text}"\n${quote.englishText ? quote.englishText + '\n' : ''}- ${quote.author}`;
 
   return (
     <div className="p-4 space-y-8 bg-background min-h-screen">
@@ -44,10 +44,14 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
         <h1 className="text-xl font-bold font-headline text-primary truncate px-12">{quote.author}</h1>
       </header>
 
-      <div className="p-6 bg-card rounded-lg shadow-md space-y-6">
-        <p className="text-2xl leading-relaxed text-center font-headline">
-          "{quote.text}"
+      <div className="p-6 bg-card rounded-lg shadow-lg dark:shadow-none border space-y-6">
+        <div className="text-5xl text-accent opacity-30 leading-none font-serif text-center">“</div>
+        <p className="text-3xl leading-relaxed text-center font-headline">
+          {quote.text}
         </p>
+        {quote.englishText && (
+            <p className="font-sans text-lg text-muted-foreground text-center tracking-wide">{quote.englishText}</p>
+        )}
         <div className="flex justify-center items-center gap-4 border-t pt-4">
             <span className="text-sm text-muted-foreground">{quote.category}</span>
             <div className='flex items-center gap-2'>
