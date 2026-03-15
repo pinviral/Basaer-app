@@ -1,5 +1,7 @@
+"use client";
+
 import { notFound } from 'next/navigation';
-import { dreams } from '@/lib/data';
+import { dreams, type Dream } from '@/lib/data';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +9,7 @@ import FavoriteButton from '@/components/FavoriteButton';
 import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
 import { Badge } from '@/components/ui/badge';
+import { useState, useEffect } from 'react';
 
 type DreamDetailPageProps = {
   params: {
@@ -14,23 +17,24 @@ type DreamDetailPageProps = {
   };
 };
 
-export function generateStaticParams() {
-  return dreams.map(dream => ({
-    id: String(dream.id),
-  }));
-}
-
 export default function DreamDetailPage({ params }: DreamDetailPageProps) {
   const dream = dreams.find(d => d.id === parseInt(params.id));
+  const [relatedDreams, setRelatedDreams] = useState<Dream[]>([]);
+
+  useEffect(() => {
+    if (dream) {
+        const filtered = dreams
+            .filter(d => d.id !== dream.id)
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3);
+        setRelatedDreams(filtered);
+    }
+  }, [dream]);
+
 
   if (!dream) {
     notFound();
   }
-  
-  const relatedDreams = dreams
-    .filter(d => d.id !== dream.id)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 3);
   
   const shareText = `تفسير حلم "${dream.title}": ${dream.interpretation.substring(0, 150)}...`;
 
@@ -45,9 +49,9 @@ export default function DreamDetailPage({ params }: DreamDetailPageProps) {
         <h1 className="text-2xl font-bold font-headline text-primary truncate px-12">{dream.title}</h1>
       </header>
 
-      <div className="p-6 bg-card rounded-lg shadow-lg dark:shadow-none border space-y-6">
+      <div className="p-6 bg-card rounded-3xl shadow-lg dark:shadow-none border space-y-6">
         <div className="space-y-4">
-            <p className="text-xl leading-loose">{dream.interpretation}</p>
+            <p className="text-xl leading-loose font-body">{dream.interpretation}</p>
             <p className="text-sm text-accent">المصدر: {dream.source}</p>
         </div>
 

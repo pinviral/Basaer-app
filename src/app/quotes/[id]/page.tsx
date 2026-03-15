@@ -1,11 +1,14 @@
+"use client";
+
 import { notFound } from 'next/navigation';
-import { quotes } from '@/lib/data';
+import { quotes, type Quote } from '@/lib/data';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
 import ShareButton from '@/components/ShareButton';
 import ContentCard from '@/components/ContentCard';
+import { useState, useEffect } from 'react';
 
 type QuoteDetailPageProps = {
   params: {
@@ -13,24 +16,24 @@ type QuoteDetailPageProps = {
   };
 };
 
-export function generateStaticParams() {
-  return quotes.map(quote => ({
-    id: String(quote.id),
-  }));
-}
-
 export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
   const quote = quotes.find(q => q.id === parseInt(params.id));
+  const [relatedQuotes, setRelatedQuotes] = useState<Quote[]>([]);
+
+  useEffect(() => {
+    if (quote) {
+      const filtered = quotes
+        .filter(q => q.category === quote.category && q.id !== quote.id)
+        .sort(() => 0.5 - Math.random())
+        .slice(0, 3);
+      setRelatedQuotes(filtered);
+    }
+  }, [quote]);
 
   if (!quote) {
     notFound();
   }
   
-  const relatedQuotes = quotes
-    .filter(q => q.category === quote.category && q.id !== quote.id)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 3);
-
   const shareText = `"${quote.text}"\n${quote.englishText ? quote.englishText + '\n' : ''}- ${quote.author}`;
 
   return (
@@ -44,7 +47,7 @@ export default function QuoteDetailPage({ params }: QuoteDetailPageProps) {
         <h1 className="text-xl font-bold font-headline text-primary truncate px-12">{quote.author}</h1>
       </header>
 
-      <div className="p-6 bg-card rounded-lg shadow-lg dark:shadow-none border space-y-6">
+      <div className="p-6 bg-card rounded-3xl shadow-lg dark:shadow-none border space-y-6">
         <div className="text-5xl text-accent opacity-30 leading-none font-serif text-center">“</div>
         <p className="text-3xl leading-relaxed text-center font-headline">
           {quote.text}

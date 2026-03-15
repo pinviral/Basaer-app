@@ -1,17 +1,29 @@
+"use client";
+
 import Link from "next/link";
 import { quotes, dreams, type Quote, type Dream } from "@/lib/data";
 import ContentCard from "@/components/ContentCard";
 import { Button } from "@/components/ui/button";
-import SearchBar from "@/components/SearchBar";
+import GlobalSearch from "@/components/GlobalSearch";
+import { useState, useEffect } from "react";
 
 export default function Home() {
-  const quoteOfTheDay = quotes[Math.floor(Math.random() * quotes.length)];
+  const [quoteOfTheDay, setQuoteOfTheDay] = useState<Quote | null>(null);
+  const [shuffledContent, setShuffledContent] = useState<(Quote | Dream)[]>([]);
+
+  useEffect(() => {
+    // These will only run on the client, after initial hydration
+    setQuoteOfTheDay(quotes[Math.floor(Math.random() * quotes.length)]);
+    
+    const content = [...quotes, ...dreams]
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 4);
+    setShuffledContent(content);
+  }, []);
+
+
   const popularDreams = ["ثعبان", "أسد", "سفر", "مال", "خبز", "ماء"];
   
-  const shuffledContent = [...quotes, ...dreams]
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 4);
-
   return (
     <div className="p-4 space-y-8 bg-background min-h-screen">
       <div className="space-y-2">
@@ -19,13 +31,16 @@ export default function Home() {
         <p className="text-muted-foreground">حكم ملهمة وتفسير لأحلامك</p>
       </div>
       
-      <SearchBar placeholder="ابحث عن حكمة أو حلم..." />
+      <GlobalSearch />
 
       {/* Quote of the day */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold font-headline">اقتباس اليوم</h2>
-        <ContentCard item={quoteOfTheDay} type="quote" />
-      </div>
+      {quoteOfTheDay && (
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold font-headline">اقتباس اليوم</h2>
+          <ContentCard item={quoteOfTheDay} type="quote" />
+        </div>
+      )}
+
 
       {/* Popular Dreams */}
       <div className="space-y-4">
@@ -40,15 +55,17 @@ export default function Home() {
       </div>
 
       {/* Suggestions */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold font-headline">اقتراحات لك</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {shuffledContent.map((item) => {
-            const type = 'author' in item ? 'quote' : 'dream';
-            return <ContentCard key={`${type}-${item.id}`} item={item} type={type} />;
-          })}
-        </div>
-      </div>
+      {shuffledContent.length > 0 && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-semibold font-headline">اقتراحات لك</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {shuffledContent.map((item) => {
+                const type = 'author' in item ? 'quote' : 'dream';
+                return <ContentCard key={`${type}-${item.id}`} item={item} type={type} />;
+              })}
+            </div>
+          </div>
+      )}
     </div>
   );
 }
