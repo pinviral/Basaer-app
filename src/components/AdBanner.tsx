@@ -10,8 +10,12 @@ export default function AdBanner() {
         try {
             // @ts-ignore
             (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (err) {
-            console.error(err);
+        } catch (err: any) {
+            // This error is common in development with React 18's Strict Mode,
+            // where the component mounts twice. We can safely ignore this specific error.
+            if (err && !err.message.includes("All 'ins' elements in the DOM with class=adsbygoogle already have ads in them")) {
+                console.error(err);
+            }
         }
     }, []);
 
