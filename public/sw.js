@@ -1,19 +1,28 @@
 const CACHE_NAME = 'basair-cache-v1';
 const urlsToCache = [
   '/',
+  '/quotes',
+  '/dreams',
+  '/favorites',
+  '/settings',
+  '/manifest.json'
 ];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('Opened cache');
         return cache.addAll(urlsToCache);
       })
   );
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') {
+    return;
+  }
+  
   event.respondWith(
     caches.match(event.request)
       .then(response => {
@@ -25,7 +34,7 @@ self.addEventListener('fetch', event => {
 
         return fetch(fetchRequest).then(
           response => {
-            if (!response || response.status !== 200 || response.type !== 'basic') {
+            if(!response || response.status !== 200 || response.type !== 'basic') {
               return response;
             }
 
@@ -40,7 +49,7 @@ self.addEventListener('fetch', event => {
           }
         );
       })
-  );
+    );
 });
 
 self.addEventListener('activate', event => {
